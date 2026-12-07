@@ -2,11 +2,14 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 
-const plexSans = localFont({
-  src: "./fonts/plex-sans-var.woff2",
-  variable: "--font-plex-sans",
-  weight: "100 700",
+const archivo = localFont({
+  src: "./fonts/archivo-var.woff2",
+  variable: "--font-archivo",
+  weight: "100 900",
   display: "swap",
+  // Archivo carries a wdth axis. Without this descriptor the browser clamps
+  // every font-stretch to 100% and the condensed settings silently do nothing.
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
 });
 
 const plexMono = localFont({
@@ -106,7 +109,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f6f6f4",
+  themeColor: "#dcdfd5",
   colorScheme: "light",
 };
 
@@ -184,7 +187,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plexSans.variable} ${plexMono.variable}`}
+      className={`${archivo.variable} ${plexMono.variable}`}
       suppressHydrationWarning
     >
       <body className="antialiased">

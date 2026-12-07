@@ -231,7 +231,7 @@ function Picture({
 }
 
 const SHOT_WIDTHS = [640, 1040, 1560, 2080];
-const SHOT_SIZES = '(max-width: 860px) 92vw, min(1024px, 88vw)';
+const SHOT_SIZES = '(max-width: 760px) 90vw, 510px';
 const SHOT_H: Record<string, number> = { 'awo-hero': 1300, 'awo-builder': 1118 };
 
 type Shot = { src: string; alt: string; caption: string };
@@ -378,23 +378,12 @@ export default function Home() {
       <main id="main">
         <section id="top" className="hero" aria-labelledby="hero-title">
           <div className="wrap hero-wrap">
-            <p className="doc-control">
-              <span>Davis Sneed</span> <i aria-hidden>·</i>
-              <span>AI Automation Engineer</span> <i aria-hidden>·</i>
-              <span>Seattle, WA</span> <i aria-hidden>·</i>
-              <span>Rev 2026.11</span> <i aria-hidden>·</i>
-              <span>Sheet 1 of 1</span>
-            </p>
+            <h1 id="hero-title">
+              Davis Sneed, <span className="ink-mark">AI automation engineer</span> in Seattle.
+            </h1>
 
             <div className="hero-grid">
               <div>
-                <p className="eyebrow hero-eyebrow">
-                  <span className="eyebrow-tick" aria-hidden />
-                  AI agents · Automation · Python
-                </p>
-                <h1 id="hero-title">
-                  Davis Sneed, <span className="ink-mark">AI automation engineer</span> in Seattle.
-                </h1>
                 <p className="lede hero-lede">
                   I build AI agents and the automation around them. At Amazon Fauna that means RAG
                   agents that run shell commands to diagnose robotics hardware, plus Python and ROS 2
@@ -438,7 +427,6 @@ export default function Home() {
                 />
                 <figcaption>
                   <span>Davis Sneed · Seattle, WA</span>
-                  <span className="portrait-fig">Fig. 0</span>
                 </figcaption>
               </figure>
             </div>
@@ -468,12 +456,8 @@ export default function Home() {
 
         <section id="work" className="section reveal" aria-labelledby="work-title">
           <div className="wrap">
-            <div className="section-head ruler">
-              <div>
-                <span className="eyebrow">01 / Experience</span>
+            <div className="section-head">
                 <h2 id="work-title">Where I&apos;ve worked</h2>
-              </div>
-              <span className="eyebrow">3 roles · 2025 to now</span>
             </div>
 
             <div className="roles">
@@ -489,22 +473,11 @@ export default function Home() {
                       </span>
                     )}
                   </div>
-                  {/* Reserved on every row so all titles align, logo or not. */}
-                  <div className="role-logo-slot" aria-hidden={exp.logo ? undefined : true}>
-                    {exp.logo && (
-                      <Picture
-                        name={exp.logo.name}
-                        widths={[112, 224]}
-                        fallback="qualitest-logo-224.jpg"
-                        width={exp.logo.width}
-                        height={exp.logo.height}
-                        sizes="112px"
-                        className="role-logo"
-                        alt={`${exp.company} logo`}
-                      />
-                    )}
-                  </div>
                   <div>
+                    {/*
+                      The logo rides the title row instead of holding a column
+                      of its own: the reserved column sat empty on most rows.
+                    */}
                     <div className="role-title">
                       <h3>
                         {exp.title}
@@ -513,6 +486,20 @@ export default function Home() {
                           {exp.company}
                         </span>
                       </h3>
+                      {exp.logo && (
+                        <span className="role-logo-slot">
+                          <Picture
+                            name={exp.logo.name}
+                            widths={[112, 224]}
+                            fallback="qualitest-logo-224.jpg"
+                            width={exp.logo.width}
+                            height={exp.logo.height}
+                            sizes="96px"
+                            className="role-logo"
+                            alt={`${exp.company} logo`}
+                          />
+                        </span>
+                      )}
                     </div>
                     <ul className="bullets">
                       {exp.bullets.map((b) => (
@@ -533,12 +520,8 @@ export default function Home() {
 
         <section id="projects" className="section reveal" aria-labelledby="projects-title">
           <div className="wrap">
-            <div className="section-head ruler">
-              <div>
-                <span className="eyebrow">02 / Projects</span>
+            <div className="section-head">
                 <h2 id="projects-title">What I&apos;ve built</h2>
-              </div>
-              <span className="eyebrow">Selected · 2024 to now</span>
             </div>
 
             <div className="projects">
@@ -590,12 +573,8 @@ export default function Home() {
 
         <section id="stack" className="section reveal" aria-labelledby="stack-title">
           <div className="wrap">
-            <div className="section-head ruler">
-              <div>
-                <span className="eyebrow">03 / Stack</span>
+            <div className="section-head">
                 <h2 id="stack-title">What I work in</h2>
-              </div>
-              <span className="eyebrow">AI · Languages · Infra</span>
             </div>
 
             <div className="columns">
@@ -617,7 +596,6 @@ export default function Home() {
           <div className="wrap">
             <div className="contact-grid">
               <div>
-                <span className="eyebrow">04 / Contact</span>
                 <h2 id="contact-title">
                   Hiring? Let&apos;s talk.
                 </h2>
@@ -767,7 +745,12 @@ function ProjectPanel({
         <div className="shots">
           {p.images.map((img) => (
             <figure className="shot" key={img.src}>
-              <button type="button" className="shot-open" onClick={() => onOpenShot(img)}>
+              <button
+                type="button"
+                className="shot-open"
+                aria-label={`Open ${img.caption} at full size`}
+                onClick={() => onOpenShot(img)}
+              >
                 <Picture
                   name={img.src}
                   widths={SHOT_WIDTHS}
