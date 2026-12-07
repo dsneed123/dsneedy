@@ -8,7 +8,8 @@
     "export": "next export",
     "deploy": "gh-pages -d out",
     "images": "node scripts/build-images.mjs",
-    "icons": "node scripts/build-icons.mjs"
+    "icons": "node scripts/build-icons.mjs",
+    "og": "node scripts/build-og.mjs"
   },
   "dependencies": {
     "@emotion/react": "^11.13.3",

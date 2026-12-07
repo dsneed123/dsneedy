@@ -231,7 +231,7 @@ function Picture({
 }
 
 const SHOT_WIDTHS = [640, 1040, 1560, 2080];
-const SHOT_SIZES = '(max-width: 760px) 90vw, 510px';
+const SHOT_SIZES = '(max-width: 620px) 88vw, 380px';
 const SHOT_H: Record<string, number> = { 'awo-hero': 1300, 'awo-builder': 1118 };
 
 type Shot = { src: string; alt: string; caption: string };
@@ -282,26 +282,6 @@ export default function Home() {
     };
   }, [menuOpen]);
 
-  // Sections ease in as they enter the viewport. Content is visible without JS.
-  useEffect(() => {
-    const els = Array.from(document.querySelectorAll<HTMLElement>('.reveal'));
-    if (!('IntersectionObserver' in window)) return;
-    document.documentElement.classList.add('js-reveal');
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.setAttribute('data-in', 'true');
-            io.unobserve(e.target);
-          }
-        });
-      },
-      { rootMargin: '0px 0px -8% 0px' }
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
-
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -325,7 +305,6 @@ export default function Home() {
       <header className="site-header" data-scrolled={scrolled} data-menu={menuOpen}>
         <div className="wrap">
           <a href="#top" className="wordmark plain" aria-label="Davis Sneed, portfolio home">
-            <span className="wordmark-block" aria-hidden />
             <span className="wordmark-name">Davis Sneed</span>
           </a>
           <nav className="site-nav" aria-label="Sections">
@@ -378,6 +357,22 @@ export default function Home() {
       <main id="main">
         <section id="top" className="hero" aria-labelledby="hero-title">
           <div className="wrap hero-wrap">
+            <figure className="portrait reg-marks">
+                <Picture
+                  name="headshot"
+                  widths={[360, 540, 720]}
+                  fallback="headshot-720.png"
+                  width={720}
+                  height={720}
+                  sizes="72px"
+                  alt="Portrait of Davis Sneed, AI automation engineer based in Seattle, Washington."
+                  priority
+                />
+                <figcaption>
+                  <span>Davis Sneed · Seattle, WA</span>
+                </figcaption>
+              </figure>
+
             <h1 id="hero-title">
               Davis Sneed, <span className="ink-mark">AI automation engineer</span> in Seattle.
             </h1>
@@ -414,21 +409,6 @@ export default function Home() {
                 </p>
               </div>
 
-              <figure className="portrait reg-marks">
-                <Picture
-                  name="headshot"
-                  widths={[360, 540, 720]}
-                  fallback="headshot-720.png"
-                  width={720}
-                  height={720}
-                  sizes="(max-width: 860px) 200px, 320px"
-                  alt="Portrait of Davis Sneed, AI automation engineer based in Seattle, Washington."
-                  priority
-                />
-                <figcaption>
-                  <span>Davis Sneed · Seattle, WA</span>
-                </figcaption>
-              </figure>
             </div>
 
             <dl className="spec" id="spec">
@@ -494,7 +474,7 @@ export default function Home() {
                             fallback="qualitest-logo-224.jpg"
                             width={exp.logo.width}
                             height={exp.logo.height}
-                            sizes="96px"
+                            sizes="84px"
                             className="role-logo"
                             alt={`${exp.company} logo`}
                           />
@@ -611,13 +591,6 @@ export default function Home() {
                   <a className="btn btn-lg btn-invert" href={RESUME} target="_blank" rel="noopener noreferrer">
                     Résumé (PDF)
                   </a>
-                </div>
-                <div className="transcript" aria-hidden>
-                  <div><b>$</b> <span>whoami</span></div>
-                  <div>davis sneed, ai automation engineer, seattle wa</div>
-                  <div><b>$</b> <span>status</span></div>
-                  <div>open to work · same-day reply</div>
-                  <div><b>$</b> <span className="cursor" /></div>
                 </div>
               </div>
 

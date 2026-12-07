@@ -3,12 +3,11 @@
 import sharp from 'sharp';
 import { writeFile } from 'node:fs/promises';
 
-const INK = '#111214';
-const SIGNAL = '#C8102E';
+const INK = '#1a1a1a';
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <rect width="32" height="32" fill="${INK}"/>
-  <rect x="16" y="16" width="16" height="16" fill="${SIGNAL}"/>
+  <rect width="32" height="32" rx="7" fill="${INK}"/>
+  <path d="M10 8h5a8 8 0 0 1 0 16h-5z" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linejoin="round"/>
 </svg>`;
 
 await writeFile('src/app/icon.svg', svg);
