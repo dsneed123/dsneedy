@@ -1,6 +1,5 @@
 "use client";
-import React, { useState, useEffect } from 'react';
-import Image from 'next/image';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 
 type Project = {
   title: string;
@@ -33,12 +32,12 @@ const projects: Project[] = [
     link: 'https://awo.so',
     images: [
       {
-        src: '/media/awo-hero.png',
+        src: 'awo-hero',
         alt: 'AWO landing page — Stop checking things. Let AWO watch them for you.',
         caption: 'Fig. 1 / awo.so landing'
       },
       {
-        src: '/media/awo-builder.png',
+        src: 'awo-builder',
         alt: 'AWO Studio — visual workflow builder with a page-watch workflow on the canvas',
         caption: 'Fig. 2 / Studio workflow builder'
       }
@@ -115,7 +114,7 @@ type Experience = {
   current?: boolean;
   bullets: string[];
   technologies: string[];
-  logo?: string;
+  logo?: { name: string; width: number; height: number };
 };
 
 const experience: Experience[] = [
@@ -146,7 +145,7 @@ const experience: Experience[] = [
       'Worked with research, engineering and operations teams to resolve data inconsistencies.'
     ],
     technologies: ['AR/VR', 'Robotics Data', 'Data Validation', 'Site Lead'],
-    logo: '/media/qualitest-logo.jpg'
+    logo: { name: 'qualitest-logo', width: 112, height: 16 }
   },
   {
     title: 'Software Engineer',
@@ -180,10 +179,77 @@ const nav = [
 const RESUME = 'https://drive.google.com/file/d/1WV_ELuE6890F6jHvQhinrQz3Q0uGFg5F/view?usp=sharing';
 const EMAIL = 'dlsneed1298@gmail.com';
 
+/*
+ * next/image is inert under `output: export` with `images.unoptimized`, so it
+ * shipped the 7.4 MB source PNG untouched. These variants are generated ahead
+ * of time by scripts/build-images.mjs and served as a plain <picture>.
+ */
+const GEN = '/media/gen';
+
+type PictureProps = {
+  name: string;
+  widths: number[];
+  fallback: string;
+  width: number;
+  height: number;
+  alt: string;
+  sizes: string;
+  className?: string;
+  loading?: 'lazy' | 'eager';
+  priority?: boolean;
+};
+
+function Picture({
+  name,
+  widths,
+  fallback,
+  width,
+  height,
+  alt,
+  sizes,
+  className,
+  loading = 'lazy',
+  priority = false
+}: PictureProps) {
+  const set = (ext: string) => widths.map((w) => `${GEN}/${name}-${w}.${ext} ${w}w`).join(', ');
+  return (
+    <picture>
+      <source type="image/avif" srcSet={set('avif')} sizes={sizes} />
+      <source type="image/webp" srcSet={set('webp')} sizes={sizes} />
+      <img
+        src={`${GEN}/${fallback}`}
+        alt={alt}
+        width={width}
+        height={height}
+        className={className}
+        loading={priority ? 'eager' : loading}
+        decoding={priority ? 'sync' : 'async'}
+        fetchPriority={priority ? 'high' : 'auto'}
+      />
+    </picture>
+  );
+}
+
+const SHOT_WIDTHS = [640, 1040, 1560, 2080];
+const SHOT_SIZES = '(max-width: 860px) 92vw, min(1024px, 88vw)';
+const SHOT_H: Record<string, number> = { 'awo-hero': 1300, 'awo-builder': 1118 };
+
+type Shot = { src: string; alt: string; caption: string };
+
 export default function Home() {
   const [activeSection, setActiveSection] = useState('spec');
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [shot, setShot] = useState<Shot | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  // showModal gives Esc, the backdrop and focus return for free. The dialog is
+  // always mounted so this can be called directly; it holds no text node, so
+  // the page's text is unchanged.
+  const openShot = useCallback((s: Shot) => {
+    setShot(s);
+    dialogRef.current?.showModal();
+  }, []);
 
   // Header state + reading progress (drawn as the orange hairline under the header).
   useEffect(() => {
@@ -254,7 +320,7 @@ export default function Home() {
 
   return (
     <div className="sf">
-      <a href="#main" className="sr-only">Skip to content</a>
+      <a href="#main" className="skip-link">Skip to content</a>
 
       <header className="site-header" data-scrolled={scrolled} data-menu={menuOpen}>
         <div className="wrap">
@@ -311,7 +377,6 @@ export default function Home() {
 
       <main id="main">
         <section id="top" className="hero" aria-labelledby="hero-title">
-          <div className="graph-paper hero-paper" aria-hidden />
           <div className="wrap hero-wrap">
             <p className="doc-control">
               <span>Davis Sneed</span> <i aria-hidden>·</i>
@@ -361,11 +426,14 @@ export default function Home() {
               </div>
 
               <figure className="portrait reg-marks">
-                <Image
-                  src="/media/headshot.png"
+                <Picture
+                  name="headshot"
+                  widths={[360, 540, 720]}
+                  fallback="headshot-720.png"
+                  width={720}
+                  height={720}
+                  sizes="(max-width: 860px) 200px, 320px"
                   alt="Portrait of Davis Sneed, AI automation engineer based in Seattle, Washington."
-                  width={520}
-                  height={520}
                   priority
                 />
                 <figcaption>
@@ -421,20 +489,29 @@ export default function Home() {
                       </span>
                     )}
                   </div>
+                  {/* Reserved on every row so all titles align, logo or not. */}
+                  <div className="role-logo-slot" aria-hidden={exp.logo ? undefined : true}>
+                    {exp.logo && (
+                      <Picture
+                        name={exp.logo.name}
+                        widths={[112, 224]}
+                        fallback="qualitest-logo-224.jpg"
+                        width={exp.logo.width}
+                        height={exp.logo.height}
+                        sizes="112px"
+                        className="role-logo"
+                        alt={`${exp.company} logo`}
+                      />
+                    )}
+                  </div>
                   <div>
                     <div className="role-title">
-                      {exp.logo && (
-                        <Image
-                          className="role-logo"
-                          src={exp.logo}
-                          alt={`${exp.company} logo`}
-                          width={26}
-                          height={26}
-                        />
-                      )}
                       <h3>
                         {exp.title}
-                        <span className="role-company"> · {exp.company}</span>
+                        <span className="role-company">
+                          <span className="sep" aria-hidden> · </span>
+                          {exp.company}
+                        </span>
                       </h3>
                     </div>
                     <ul className="bullets">
@@ -466,7 +543,7 @@ export default function Home() {
 
             <div className="projects">
               {projects.map((p, i) => (
-                <ProjectPanel key={p.title} project={p} index={i} />
+                <ProjectPanel key={p.title} project={p} index={i} onOpenShot={openShot} />
               ))}
             </div>
 
@@ -478,7 +555,18 @@ export default function Home() {
                     <>
                       <div className="also-head">
                         <h3 className="also-title">
-                          {b.title}
+                          {b.link ? (
+                            <a
+                              className="also-link"
+                              href={b.link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              {b.title}
+                            </a>
+                          ) : (
+                            b.title
+                          )}
                           {b.link && <span className="project-arrow" aria-hidden>↗</span>}
                         </h3>
                         <span className="also-meta mono">{b.meta}</span>
@@ -491,13 +579,9 @@ export default function Home() {
                       </ul>
                     </>
                   );
-                  return b.link ? (
-                    <a className="also-card" key={b.title} href={b.link} target="_blank" rel="noopener noreferrer" aria-label={`Open ${b.title}`}>
-                      {inner}
-                    </a>
-                  ) : (
-                    <article className="also-card" key={b.title}>{inner}</article>
-                  );
+                  // The whole card used to be one link, so assistive tech read the
+                  // entire card as the link text. The title is the link now.
+                  return <article className="also-card" key={b.title}>{inner}</article>;
                 })}
               </div>
             </div>
@@ -588,22 +672,88 @@ export default function Home() {
 
       <footer className="site-footer">
         <div className="wrap">
-          <span>© {new Date().getFullYear()} Davis Sneed</span>
+          <span suppressHydrationWarning>© {new Date().getFullYear()} Davis Sneed</span>
           <span>Seattle, WA · Built with Next.js</span>
           <a className="plain to-top" href="#top">Back to top ↑</a>
         </div>
       </footer>
+
+      {/*
+        Always mounted so showModal can be called directly. It contains no text
+        node, only an image and an icon button, so the page's text is unchanged.
+      */}
+      <dialog
+        ref={dialogRef}
+        className="lightbox"
+        onClose={() => setShot(null)}
+        onClick={(e) => {
+          if (e.target === dialogRef.current) dialogRef.current?.close();
+        }}
+      >
+        {shot && (
+          <Picture
+            name={shot.src}
+            widths={SHOT_WIDTHS}
+            fallback={`${shot.src}-2080.png`}
+            width={2080}
+            height={SHOT_H[shot.src]}
+            sizes="96vw"
+            alt={shot.alt}
+            priority
+          />
+        )}
+        <div className="lightbox-bar">
+          <span />
+          <button
+            type="button"
+            className="lightbox-close"
+            aria-label="Close"
+            onClick={() => dialogRef.current?.close()}
+          >
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden focusable="false">
+              <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" strokeWidth="1.5" fill="none" />
+            </svg>
+          </button>
+        </div>
+      </dialog>
     </div>
   );
 }
 
-function ProjectPanel({ project: p, index }: { project: Project; index: number }) {
-  const body = (
-    <>
+function ProjectPanel({
+  project: p,
+  index,
+  onOpenShot
+}: {
+  project: Project;
+  index: number;
+  onOpenShot: (s: Shot) => void;
+}) {
+  const className = `panel${p.featured ? ' project-featured' : ''}`;
+
+  return (
+    <article className={className}>
       <div className="project-head">
         <div className="project-id">
           <span className="project-index">{String(index + 1).padStart(2, '0')}</span>
-          <h3>{p.title}</h3>
+          <h3>
+            {/*
+              Only the title is the link. ::after stretches the hit area over the
+              cell, so assistive tech announces the title, not the whole card.
+            */}
+            {p.link ? (
+              <a
+                className="project-link"
+                href={p.link}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {p.title}
+              </a>
+            ) : (
+              p.title
+            )}
+          </h3>
           {p.link && <span className="project-arrow" aria-hidden>↗</span>}
         </div>
         <span className="project-meta">
@@ -617,7 +767,17 @@ function ProjectPanel({ project: p, index }: { project: Project; index: number }
         <div className="shots">
           {p.images.map((img) => (
             <figure className="shot" key={img.src}>
-              <Image src={img.src} alt={img.alt} width={1600} height={1000} />
+              <button type="button" className="shot-open" onClick={() => onOpenShot(img)}>
+                <Picture
+                  name={img.src}
+                  widths={SHOT_WIDTHS}
+                  fallback={`${img.src}-2080.png`}
+                  width={2080}
+                  height={SHOT_H[img.src]}
+                  sizes={SHOT_SIZES}
+                  alt={img.alt}
+                />
+              </button>
               <figcaption>{img.caption}</figcaption>
             </figure>
           ))}
@@ -638,28 +798,6 @@ function ProjectPanel({ project: p, index }: { project: Project; index: number }
           <li className="tag" key={t}>{t}</li>
         ))}
       </ul>
-    </>
-  );
-
-  const className = `panel${p.featured ? ' project-featured' : ''}`;
-
-  if (p.link) {
-    return (
-      <a
-        className={className}
-        href={p.link}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Open the ${p.title} project`}
-      >
-        {body}
-      </a>
-    );
-  }
-
-  return (
-    <article className={className}>
-      {body}
     </article>
   );
 }

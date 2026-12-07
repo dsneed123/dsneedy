@@ -2,13 +2,6 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 
-const archivo = localFont({
-  src: "./fonts/archivo-var.woff2",
-  variable: "--font-archivo",
-  weight: "100 900",
-  display: "swap",
-});
-
 const plexSans = localFont({
   src: "./fonts/plex-sans-var.woff2",
   variable: "--font-plex-sans",
@@ -20,7 +13,6 @@ const plexMono = localFont({
   src: [
     { path: "./fonts/plex-mono-400.woff2", weight: "400", style: "normal" },
     { path: "./fonts/plex-mono-500.woff2", weight: "500", style: "normal" },
-    { path: "./fonts/plex-mono-600.woff2", weight: "600", style: "normal" },
   ],
   variable: "--font-plex-mono",
   display: "swap",
@@ -114,7 +106,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f5f5f3",
+  themeColor: "#f6f6f4",
   colorScheme: "light",
 };
 
@@ -192,7 +184,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${archivo.variable} ${plexSans.variable} ${plexMono.variable}`}
+      className={`${plexSans.variable} ${plexMono.variable}`}
       suppressHydrationWarning
     >
       <body className="antialiased">
