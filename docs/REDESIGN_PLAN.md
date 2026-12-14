@@ -4,6 +4,22 @@ _Draft v4, 2026-12-14. Builds on [`AUDIT.md`](./AUDIT.md). No site code has been
 
 ---
 
+## Build status (2026-12-14, branch `redesign`)
+
+Phases 0 to 8 are implemented on the `redesign` branch (not yet merged to `master`, which deploys to dsneedy.com).
+
+**Measured** (local build, Lighthouse 12 mobile profile, gzip server): Performance 92 to 96 · Accessibility 100 · Best practices 100 · SEO 100 · CLS 0 · TBT 40 ms.
+
+**Deviations from the plan:**
+- **JS budget:** first-load JS is ~197 KB gzipped (excluding the legacy-browser polyfill chunk), over the 160 KB target. About 125 KB of that is React 19.2 + the Next 16 runtime, a larger baseline than this plan assumed. Lighthouse still clears 90, so I left it. Next lever if needed: lazy-load the below-the-fold scenes behind static posters.
+- **Hero parallax:** skipped. The hero is already busy (particles + waving TARS) and the static blobs read fine.
+- **Dark "night lab" theme:** not built (post-launch, as planned).
+- **Stat counters:** not built (no publishable metrics). local-agents shows its 28 agents as an animated grid instead.
+- **Agent terminal** sits on the TARS project card. It's labeled as an illustrative session.
+- **OG image** is a static `/og.png` route, because GitHub Pages sets content types by file extension.
+
+---
+
 ## 0. Decisions so far
 
 | Topic | Decision |
