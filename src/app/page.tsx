@@ -472,34 +472,35 @@ export default function Home() {
 
             <div className="also">
               <span className="eyebrow">Also built</span>
-              <div className="also-grid">
-                {alsoBuilt.map((b) => {
+              <ol className="ledger">
+                {alsoBuilt.map((b, i) => {
                   const inner = (
                     <>
-                      <div className="also-head">
-                        <h3 className="also-title">
-                          {b.title}
-                          {b.link && <span className="project-arrow" aria-hidden>↗</span>}
-                        </h3>
-                        <span className="also-meta mono">{b.meta}</span>
-                      </div>
-                      <p className="also-note">{b.detail}</p>
-                      <ul className="tags">
-                        {b.stack.map((t) => (
-                          <li className="tag" key={t}>{t}</li>
-                        ))}
-                      </ul>
+                      <span className="ledger-idx">{String(i + 1).padStart(2, '0')}</span>
+                      <span className="ledger-name">
+                        <h3>{b.title}</h3>
+                        <span className="ledger-meta">{b.meta}</span>
+                      </span>
+                      <span className="ledger-body">
+                        <span className="ledger-note">{b.detail}</span>
+                        <span className="ledger-stack">{b.stack.join(' / ')}</span>
+                      </span>
+                      <span className="ledger-arrow" aria-hidden>{b.link ? '↗' : ''}</span>
                     </>
                   );
-                  return b.link ? (
-                    <a className="also-card" key={b.title} href={b.link} target="_blank" rel="noopener noreferrer" aria-label={`Open ${b.title}`}>
-                      {inner}
-                    </a>
-                  ) : (
-                    <article className="also-card" key={b.title}>{inner}</article>
+                  return (
+                    <li key={b.title}>
+                      {b.link ? (
+                        <a className="ledger-row plain" href={b.link} target="_blank" rel="noopener noreferrer">
+                          {inner}
+                        </a>
+                      ) : (
+                        <div className="ledger-row">{inner}</div>
+                      )}
+                    </li>
                   );
                 })}
-              </div>
+              </ol>
             </div>
           </div>
         </section>
@@ -514,18 +515,23 @@ export default function Home() {
               <span className="eyebrow">AI · Languages · Infra</span>
             </div>
 
-            <div className="columns">
-              {skills.map((s) => (
-                <div className="column" key={s.group}>
-                  <span className="eyebrow">{s.group}</span>
-                  <ul>
-                    {s.items.map((it) => (
-                      <li key={it}>{it}</li>
-                    ))}
-                  </ul>
+            <dl className="stack-table">
+              {skills.map((s, i) => (
+                <div className="stack-row" key={s.group}>
+                  <dt>
+                    <span className="stack-idx">{String(i + 1).padStart(2, '0')}</span>
+                    {s.group}
+                  </dt>
+                  <dd>
+                    <ul>
+                      {s.items.map((it) => (
+                        <li key={it}>{it}</li>
+                      ))}
+                    </ul>
+                  </dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </div>
         </section>
 
@@ -551,6 +557,10 @@ export default function Home() {
                   </a>
                 </div>
                 <div className="transcript" aria-hidden>
+                  <div className="transcript-bar">
+                    <i /><i /><i />
+                    <em>davis@seattle: ~</em>
+                  </div>
                   <div><b>$</b> <span>whoami</span></div>
                   <div>davis sneed, ai automation engineer, seattle wa</div>
                   <div><b>$</b> <span>status</span></div>
