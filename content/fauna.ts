@@ -6,7 +6,7 @@ export const fauna = {
   org: "Amazon Fauna (via Apex Systems)",
   intro:
     "Robots don't learn from code alone. They learn from examples. My job is to make those examples good, consistent and useful.",
-  body: "I demonstrate tasks through teleoperation, then clean and analyze the data with Python and ROS 2, and I write the SOPs that define how training data gets captured, labeled and quality-checked, so robots can learn complex tasks.",
+  body: "I design the data collection SOPs used to train robot policies in manipulation and perception: what gets demonstrated, how it is captured and labeled, and how it is quality-checked. Then I demonstrate tasks through teleoperation and clean and analyze the data with Python and ROS 2.",
   cards: [
     {
       title: "Teleop demonstrations",
@@ -17,8 +17,8 @@ export const fauna = {
       body: "Turning raw demonstrations into clean training data with Python and ROS 2.",
     },
     {
-      title: "Collection SOPs",
-      body: "Writing the procedures that define how data is captured, labeled and quality-checked.",
+      title: "Data collection SOPs",
+      body: "Designing the SOPs that train robot policies in manipulation and perception.",
     },
     {
       title: "AI-assisted debugging",
@@ -28,10 +28,3 @@ export const fauna = {
   stack: ["Python", "ROS 2", "Teleoperation", "Data QA", "RAG"],
 } as const;
 
-export const pipeline = [
-  { id: "sop", title: "SOP", body: "Decide what a good demonstration looks like, and write it down." },
-  { id: "teleop", title: "Teleop capture", body: "Demonstrate the task by operating the robot remotely." },
-  { id: "qa", title: "QA", body: "Check every demo. The bad ones bounce out." },
-  { id: "train", title: "Training", body: "Clean examples become a model's experience." },
-  { id: "deploy", title: "Deployed robot", body: "The robot does the task on its own." },
-] as const;

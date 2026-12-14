@@ -8,7 +8,7 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/dsneedy",
   title: "Davis Sneed | Building the future of intelligent machines",
   description:
-    "Davis Sneed designs how robots learn through teleoperation data and SOPs at Amazon Fauna, automates the work around them with AI, and builds AI agents.",
+    "Davis Sneed designs data collection SOPs that train robot policies in manipulation and perception at Amazon Fauna, and builds AI agents that automate the work around them.",
 } as const;
 
 export const hero = {
@@ -16,7 +16,7 @@ export const hero = {
   // The accent word gets the particle underline.
   headline: { before: "Building the future of ", accent: "intelligent machines", after: "." },
   subhead:
-    "I design how robots learn through teleoperation data and the SOPs behind it, automate the work around them, and build AI agents on my own hardware.",
+    "I design the data collection that trains robot policies in manipulation and perception, and build AI agents that automate the work around them.",
   role: "Robotics Data Collection Researcher III at Amazon Fauna (via Apex Systems).",
 } as const;
 

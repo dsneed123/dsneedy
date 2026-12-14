@@ -5,7 +5,7 @@ export const experience: Role[] = [
     title: "Robotics Data Collection Researcher III",
     org: "Amazon Fauna (via Apex Systems)",
     period: "Jun 2026 to now",
-    note: "Teleoperation data collection, collection SOPs, and AI-assisted automation and debugging.",
+    note: "Design data collection SOPs to train robot policies in manipulation and perception. Teleoperation data collection, plus AI-assisted automation and debugging.",
   },
   {
     title: "Site Lead",

@@ -5,7 +5,7 @@ import { useEffect, useId, useRef, useState, type Ref } from "react";
 
 /**
  * TARS, the site mascot: an original character built from simple shapes. It has a sky-blue
- * squircle head, round eyes, peach cheek LEDs, an apricot sensor-dot antenna, a cloud-white
+ * squircle head, round sensor eyes, an apricot sensor-dot antenna, a white
  * body, one stubby arm, one two-segment gripper arm, and a single ball-wheel.
  *
  * Behaviors: blinks, follows the cursor with its eyes (fine pointers only), waves,
@@ -124,7 +124,7 @@ export function Tars({
     }
   };
 
-  const happy = hover || pose === "cheer";
+  const happy = pose === "cheer";
   const waving = pose === "wave" && !reduce;
   const holdsController = pose === "controller";
   const fillBox = { transformBox: "fill-box" as const };
@@ -245,7 +245,7 @@ export function Tars({
               r="8"
               className={`fill-spark stroke-ink ${recording ? "tars-pulse" : ""}`}
               strokeWidth={3}
-              animate={happy && !reduce ? { y: [0, -3, 0] } : { y: 0 }}
+              animate={hover && !reduce ? { y: [0, -3, 0] } : { y: 0 }}
               transition={{ duration: 0.4 }}
             />
             <rect x="29" y="80" width="12" height="28" rx="6" className="fill-accent-ink stroke-ink" strokeWidth={3} />
@@ -254,7 +254,7 @@ export function Tars({
             <path d="M58 70 Q62 59 76 56" fill="none" className="stroke-white/70" strokeWidth={5} strokeLinecap="round" />
 
             {/* Eyes */}
-            {happy && pose !== "confused"
+            {happy
               ? EYES.map((cx) => (
                   <path
                     key={cx}
@@ -288,18 +288,6 @@ export function Tars({
                   </g>
                 ))}
 
-            {/* Cheek LEDs */}
-            <ellipse cx="58" cy="117" rx="9" ry="5.5" className="fill-[#ffb08a] transition-opacity duration-300" opacity={happy ? 1 : 0.7} />
-            <ellipse cx="142" cy="117" rx="9" ry="5.5" className="fill-[#ffb08a] transition-opacity duration-300" opacity={happy ? 1 : 0.7} />
-
-            {/* Mouth */}
-            {pose === "confused" ? (
-              <path d="M92 121 Q97 116 102 121 T112 121" fill="none" className="stroke-ink" strokeWidth={3.5} strokeLinecap="round" />
-            ) : happy ? (
-              <path d="M89 115 Q100 132 111 115 Z" className="fill-ink stroke-ink" strokeWidth={2} strokeLinejoin="round" />
-            ) : (
-              <path d="M90 116 Q100 126 110 116" fill="none" className="stroke-ink" strokeWidth={3.5} strokeLinecap="round" />
-            )}
           </m.g>
         </m.g>
       </g>

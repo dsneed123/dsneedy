@@ -1,12 +1,11 @@
 import { experience, stack } from "@content/experience";
-import { Tars } from "@/components/mascot/Tars";
 import { InView } from "@/components/motion/InView";
 
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="section border-t-2 border-ink bg-surface">
+    <section id="about" aria-labelledby="about-title" className="section border-t border-line bg-surface">
       <div className="wrap grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-        <div className="relative mx-auto w-full max-w-sm self-start lg:mx-0">
+        <div className="relative mx-auto w-full max-w-sm self-start lg:sticky lg:top-[calc(var(--header-h)+32px)] lg:mx-0">
           <picture>
             <source type="image/avif" srcSet="/media/headshot-320.avif 320w, /media/headshot-640.avif 640w" sizes="(min-width: 1024px) 384px, 80vw" />
             <img
@@ -18,12 +17,9 @@ export function About() {
               height={640}
               loading="lazy"
               decoding="async"
-              className="aspect-square w-full rounded-xl border-2 border-ink object-cover shadow-[0_6px_0_var(--ink)]"
+              className="aspect-square w-full rounded-lg border border-line object-cover shadow-2"
             />
           </picture>
-          <div className="absolute -bottom-8 -right-4 w-28 sm:w-32">
-            <Tars pose="cheer" className="h-auto w-full" />
-          </div>
         </div>
 
         <div>
@@ -43,13 +39,13 @@ export function About() {
             </p>
           </div>
 
-          <h3 className="mt-12 text-xl font-bold">Path</h3>
-          <ol className="mt-5 space-y-0 border-l-2 border-ink">
+          <h3 className="eyebrow mt-12">Path</h3>
+          <ol className="mt-5 space-y-0 border-l border-line-strong">
             {experience.map((r, i) => (
               <InView as="li" key={r.org} data-reveal style={{ transitionDelay: `${i * 70}ms` }} className="relative pb-7 pl-7 last:pb-0">
-                <span aria-hidden="true" className={`absolute -left-[9px] top-1.5 h-4 w-4 rounded-full border-2 border-ink ${i === 0 ? "bg-spark" : "bg-accent"}`} />
+                <span aria-hidden="true" className={`absolute -left-[5px] top-2 h-[9px] w-[9px] rounded-full ${i === 0 ? "bg-accent-ink ring-4 ring-accent/40" : "bg-line-strong"}`} />
                 <p className="font-mono text-sm text-ink-3">{r.period}</p>
-                <p className="mt-1 font-display text-lg font-bold">
+                <p className="mt-1 font-display text-lg font-semibold tracking-tight">
                   {r.title} <span className="font-sans text-base font-medium text-ink-2">· {r.org}</span>
                 </p>
                 <p className="mt-1 text-ink-2">{r.note}</p>
@@ -57,7 +53,7 @@ export function About() {
             ))}
           </ol>
 
-          <h3 className="mt-12 text-xl font-bold">Stack</h3>
+          <h3 className="eyebrow mt-12">Stack</h3>
           <ul className="mt-4 flex flex-wrap gap-2">
             {stack.map((s) => (
               <li key={s} className="chip">

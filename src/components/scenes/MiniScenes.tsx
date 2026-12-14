@@ -34,7 +34,7 @@ export function MiniTeleop() {
 /** Pillar 3: three terminal lines that resolve to a green check. CSS-only. */
 export function MiniTerminal() {
   return (
-    <InView className="mini-term flex aspect-[240/150] w-full flex-col justify-center gap-2 rounded-md border-2 border-ink bg-ink p-4 font-mono text-xs text-[#dbe7f5]" aria-hidden="true">
+    <InView className="mini-term flex aspect-[240/150] w-full flex-col justify-center gap-2 rounded-md border border-[#22324a] bg-dark p-4 font-mono text-xs text-[#dbe7f5]" aria-hidden="true">
       <span className="mterm-line">$ agent run task.md</span>
       <span className="mterm-line">› reading files…</span>
       <span className="mterm-line">› testing on local model…</span>

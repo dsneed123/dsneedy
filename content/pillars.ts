@@ -9,7 +9,7 @@ export const pillars: Pillar[] = [
   {
     id: "learn",
     title: "Design how robots learn",
-    body: "I collect robot-learning data through teleoperation, operating robots remotely to demonstrate tasks, and I write the SOPs that define how that data is captured, labeled and quality-checked.",
+    body: "I design data collection SOPs to train robot policies in manipulation and perception, and I collect the demonstrations myself through teleoperation.",
     tone: "sky",
   },
   {

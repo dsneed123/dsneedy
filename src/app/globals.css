@@ -16,11 +16,13 @@
   --color-mint: var(--mint);
   --color-peach: var(--peach);
   --color-butter: var(--butter);
+  --color-dark: var(--dark);
+  --color-line-strong: var(--line-strong);
   --color-lilac: var(--lilac);
   --color-ok: var(--ok);
   --color-err: var(--err);
 
-  --font-display: var(--font-bricolage), ui-rounded, system-ui, sans-serif;
+  --font-display: var(--font-grotesk), system-ui, sans-serif;
   --font-sans: var(--font-plex-sans), system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
@@ -92,104 +94,129 @@
   }
 
   .section {
-    padding-block: clamp(64px, 10vw, 128px);
+    padding-block: clamp(56px, 7vw, 96px);
   }
 
   .eyebrow {
     font-family: var(--font-mono);
     font-size: 0.8125rem;
     font-weight: 500;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--ink-3);
   }
 
   .h-display {
-    font-size: clamp(2.5rem, 1.6rem + 4.5vw, 5rem);
-    line-height: 1.02;
-    font-weight: 800;
-    letter-spacing: -0.022em;
+    font-size: clamp(2.5rem, 1.5rem + 4.4vw, 4.75rem);
+    line-height: 1.04;
+    font-weight: 700;
+    letter-spacing: -0.04em;
   }
 
   .h-section {
-    font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+    font-size: clamp(1.75rem, 1.3rem + 2vw, 2.625rem);
     line-height: 1.1;
-    font-weight: 750;
-    letter-spacing: -0.02em;
+    font-weight: 700;
+    letter-spacing: -0.03em;
   }
 
   .lede {
     font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
-    line-height: 1.5;
+    line-height: 1.55;
     color: var(--ink-2);
   }
 
   .link {
     color: var(--accent-ink);
     text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
     text-decoration-color: rgb(26 95 168 / 35%);
     transition: text-decoration-color var(--dur-fast) var(--ease-out);
   }
+  .on-dark .link {
+    color: var(--accent);
+    text-decoration-color: rgb(124 200 255 / 40%);
+  }
   .link:hover {
-    text-decoration-color: var(--accent-ink);
+    text-decoration-color: currentColor;
   }
 
-  /* Buttons: pill, squishy press. */
   .btn {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    min-height: 48px;
-    padding: 0 1.375rem;
-    border-radius: 999px;
+    min-height: 46px;
+    padding: 0 1.25rem;
+    border-radius: var(--r-md);
     font-weight: 600;
-    font-size: 1rem;
+    font-size: 0.9375rem;
     line-height: 1;
-    border: 2px solid var(--ink);
+    border: 1px solid var(--line-strong);
     background: var(--surface);
-    color: var(--ink);
-    box-shadow: 0 3px 0 var(--ink);
+    color: #0f1a2b;
+    box-shadow: var(--shadow-1);
     transition:
-      transform var(--dur-fast) var(--ease-squish),
+      transform var(--dur-fast) var(--ease-out),
       box-shadow var(--dur-fast) var(--ease-out),
-      background-color var(--dur-fast) var(--ease-out);
+      background-color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out);
   }
   .btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 0 var(--ink);
+    transform: translateY(-1px);
+    border-color: #0f1a2b;
+    box-shadow: var(--shadow-2);
   }
   .btn:active {
-    transform: translateY(2px) scale(0.98);
-    box-shadow: 0 1px 0 var(--ink);
+    transform: translateY(0);
+    box-shadow: var(--shadow-1);
   }
   .btn-primary {
-    background: var(--accent);
+    background: #0f1a2b;
+    border-color: #0f1a2b;
+    color: #fff;
   }
   .btn-primary:hover {
+    background: #1d2f4a;
+  }
+  .on-dark .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0f1a2b;
+  }
+  .on-dark .btn-primary:hover {
     background: var(--accent-soft);
   }
+  .on-dark .btn:not(.btn-primary) {
+    background: transparent;
+    border-color: var(--line-strong);
+    color: var(--ink);
+    box-shadow: none;
+  }
+  .on-dark .btn:not(.btn-primary):hover {
+    border-color: var(--ink);
+  }
   .btn-sm {
-    min-height: 40px;
-    padding: 0 1rem;
-    font-size: 0.9375rem;
+    min-height: 38px;
+    padding: 0 0.95rem;
+    font-size: 0.875rem;
   }
 
-  /* Squishy cards: spring-ish overshoot on hover, shadow-only under reduced motion. */
   .card {
     border-radius: var(--r-lg);
-    border: 2px solid var(--ink);
+    border: 1px solid var(--line);
     background: var(--surface);
-    box-shadow: 0 4px 0 var(--ink);
+    box-shadow: var(--shadow-1);
     transition:
-      transform 420ms var(--ease-squish),
-      box-shadow var(--dur-base) var(--ease-out);
+      transform var(--dur-base) var(--ease-out),
+      box-shadow var(--dur-base) var(--ease-out),
+      border-color var(--dur-base) var(--ease-out);
   }
   .card-hover:hover,
   .card-hover:focus-within {
-    transform: translateY(-4px) rotate(-0.4deg) scale(1.01);
-    box-shadow: 0 8px 0 var(--ink);
+    transform: translateY(-3px);
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-3);
   }
   @media (prefers-reduced-motion: reduce) {
     .card-hover:hover,
@@ -201,14 +228,22 @@
   .chip {
     display: inline-flex;
     align-items: center;
-    min-height: 28px;
-    padding: 0 0.75rem;
-    border-radius: 999px;
-    border: 1.5px solid rgb(20 35 58 / 18%);
-    background: rgb(255 255 255 / 70%);
+    min-height: 26px;
+    padding: 0 0.6rem;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--line);
+    background: var(--bg);
     font-family: var(--font-mono);
-    font-size: 0.8125rem;
+    font-size: 0.75rem;
     color: var(--ink-2);
+  }
+  .on-dark .chip {
+    background: rgb(255 255 255 / 5%);
+  }
+
+  .panel {
+    border-radius: var(--r-md);
+    border: 1px solid var(--line);
   }
 
   .tone-sky { background: var(--sky); }
@@ -233,10 +268,18 @@
   }
 }
 
-/* Subtle dotted "lab bench" texture used behind sections. */
-@utility bg-dots {
-  background-image: radial-gradient(rgb(20 35 58 / 9%) 1.2px, transparent 1.2px);
-  background-size: 22px 22px;
+/* Faint engineering grid used behind the hero and scenes. */
+@utility bg-grid {
+  background-image:
+    linear-gradient(rgb(15 26 43 / 5%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(15 26 43 / 5%) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+@utility bg-grid-dark {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 5%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 5%) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
 /* ── TARS idle motion ──────────────────────────────────────────── */
@@ -320,35 +363,26 @@
 .teleop-waves span:nth-child(3) { animation-delay: 0.4s; }
 @keyframes tw-blink { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
 
-/* QA stage: a bad data point hops out when the stage is lit. */
-.qa-reject { opacity: 0; transform-box: fill-box; transform-origin: center; }
-[data-stage="qa"][data-on="true"] .qa-reject { animation: qa-hop 1.6s var(--ease-out) infinite; }
-@keyframes qa-hop {
-  0% { opacity: 0; transform: translate(-14px, 12px) scale(0.6); }
-  30% { opacity: 1; transform: translate(-6px, 2px) scale(1); }
-  100% { opacity: 0; transform: translate(6px, -6px) scale(0.6); }
-}
 
 /* ── local-agents grid: 28 agents switch on in sequence ─────────── */
 .agent-cell {
   position: relative;
   display: grid;
   place-items: center;
-  background: var(--sky);
+  background: var(--surface);
 }
-.agent-cell:nth-child(3n) { background: var(--mint); }
-.agent-cell:nth-child(5n) { background: var(--peach); }
-.agent-cell:nth-child(7n) { background: var(--butter); }
+.agent-cell:nth-child(5n) .agent-eyes { background: var(--ok); box-shadow: 0 0 0 3px rgb(14 122 85 / 18%); }
+.agent-cell:nth-child(7n) .agent-eyes { background: var(--spark); box-shadow: 0 0 0 3px rgb(255 154 98 / 25%); }
 .agent-eyes {
-  width: 46%;
-  height: 18%;
-  background:
-    radial-gradient(circle at 20% 50%, var(--ink) 0 28%, transparent 30%),
-    radial-gradient(circle at 80% 50%, var(--ink) 0 28%, transparent 30%);
+  width: 22%;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: var(--accent-ink);
+  box-shadow: 0 0 0 3px rgb(124 200 255 / 35%);
 }
 .js .agent-grid[data-inview="false"] .agent-cell { opacity: 0.25; transform: scale(0.85); }
 .agent-grid[data-inview="true"] .agent-cell {
-  animation: agent-on 420ms var(--ease-squish) both;
+  animation: agent-on 360ms var(--ease-out) both;
 }
 @keyframes agent-on {
   from { opacity: 0.25; transform: scale(0.85); }

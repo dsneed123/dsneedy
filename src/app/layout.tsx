@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque } from "next/font/google";
+import { Space_Grotesk } from "next/font/google";
 import localFont from "next/font/local";
 import { site } from "@content/site";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({
+const grotesk = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-bricolage",
+  variable: "--font-grotesk",
   display: "swap",
 });
 
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f7fafc",
+  themeColor: "#f6f8fb",
   colorScheme: "light",
 };
 
@@ -73,7 +73,7 @@ const personSchema = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${plexSans.variable} ${plexMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${grotesk.variable} ${plexSans.variable} ${plexMono.variable}`} suppressHydrationWarning>
       <head>
         {/* Lets CSS hide not-yet-revealed content only when JS is running. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

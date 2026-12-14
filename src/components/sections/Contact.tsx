@@ -4,9 +4,9 @@ export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="section">
       <div className="wrap">
-        <div className="card relative overflow-hidden p-8 tone-butter sm:p-12 lg:p-16">
-          <div aria-hidden="true" className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-accent/60" />
-          <div aria-hidden="true" className="absolute -bottom-20 right-24 h-40 w-40 rounded-full bg-peach" />
+        <div className="on-dark relative overflow-hidden rounded-xl p-8 sm:p-12 lg:p-16">
+          <div aria-hidden="true" className="absolute -right-32 -top-40 h-[480px] w-[480px] rounded-full bg-[radial-gradient(closest-side,rgb(124_200_255/30%),transparent)]" />
+          <div aria-hidden="true" className="absolute inset-0 bg-grid-dark [mask-image:linear-gradient(to_left,black,transparent_70%)]" />
           <div className="relative max-w-2xl">
             <p className="eyebrow">Contact</p>
             <h2 id="contact-title" className="h-section mt-3">

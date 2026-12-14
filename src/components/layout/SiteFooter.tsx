@@ -3,7 +3,7 @@ import { FooterTars } from "./FooterTars";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t-2 border-ink bg-surface">
+    <footer className="border-t border-line bg-surface">
       <div className="wrap flex flex-col items-start gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-4">
           <FooterTars />

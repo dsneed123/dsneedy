@@ -58,7 +58,7 @@ export default function AgentTerminal() {
     <figure className="m-0">
       <div
         ref={ref}
-        className="overflow-hidden rounded-lg border-2 border-ink bg-ink font-mono text-[0.8125rem] leading-relaxed text-[#dbe7f5] shadow-[0_4px_0_var(--ink)] sm:text-sm"
+        className="overflow-hidden rounded-md border border-[#22324a] bg-dark font-mono text-[0.8125rem] leading-relaxed text-[#dbe7f5] shadow-2 sm:text-sm"
       >
         <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-2.5" aria-hidden="true">
           <span className="h-3 w-3 rounded-full bg-spark" />

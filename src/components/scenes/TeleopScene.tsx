@@ -185,7 +185,7 @@ export default function TeleopScene() {
       ref={rootRef}
       role="img"
       aria-label="Illustration: TARS uses a controller to guide a robot arm as it moves a block. Each finished demonstration becomes a data point for training."
-      className="relative grid aspect-[16/9] w-full grid-cols-[30%_1fr] items-end overflow-hidden rounded-xl border-2 border-ink bg-surface bg-dots p-4 sm:p-6"
+      className="on-light relative grid aspect-[16/9] w-full grid-cols-[30%_1fr] items-end overflow-hidden rounded-lg border border-line bg-surface bg-grid p-4 shadow-3 sm:p-6"
     >
       <div aria-hidden="true" className="relative z-10 flex h-full items-end">
         <Tars pose="controller" recording={animating} stickRef={stickRef} className="h-[78%] w-full" />

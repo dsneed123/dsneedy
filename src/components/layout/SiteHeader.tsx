@@ -48,8 +48,8 @@ export function SiteHeader() {
       }`}
     >
       <div className="wrap flex h-[var(--header-h)] items-center justify-between gap-4">
-        <a href="#top" className="group flex items-center gap-2.5 rounded-full font-display text-lg font-extrabold tracking-tight">
-          <TarsHead className="h-8 w-8 transition-transform duration-500 ease-[var(--ease-squish)] group-hover:-rotate-12" />
+        <a href="#top" className="group flex items-center gap-2.5 rounded-md font-display text-lg font-bold tracking-tight">
+          <TarsHead className="h-8 w-8 transition-transform duration-500 ease-[var(--ease-squish)] group-hover:-rotate-6" />
           <span>Davis Sneed</span>
         </a>
 
@@ -60,7 +60,7 @@ export function SiteHeader() {
                 <a
                   href={`#${id}`}
                   aria-current={active === id ? "true" : undefined}
-                  className="rounded-full px-4 py-2 font-medium text-ink-2 transition-colors hover:bg-sky hover:text-ink aria-[current=true]:bg-sky aria-[current=true]:text-ink"
+                  className="rounded-md px-3.5 py-2 text-[0.9375rem] font-medium text-ink-2 transition-colors hover:text-ink aria-[current=true]:bg-surface aria-[current=true]:text-ink aria-[current=true]:shadow-1"
                 >
                   {label}
                 </a>
@@ -75,7 +75,7 @@ export function SiteHeader() {
           </a>
           <button
             type="button"
-            className="grid h-11 w-11 place-items-center rounded-full border-2 border-ink bg-surface md:hidden"
+            className="grid h-11 w-11 place-items-center rounded-md border border-line-strong bg-surface md:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((o) => !o)}
@@ -101,7 +101,7 @@ export function SiteHeader() {
               <a
                 href={`#${id}`}
                 onClick={() => setOpen(false)}
-                className="flex min-h-12 items-center rounded-md px-4 font-display text-xl font-bold hover:bg-sky"
+                className="flex min-h-12 items-center rounded-md px-4 font-display text-xl font-semibold hover:bg-surface"
               >
                 {label}
               </a>
