@@ -5,8 +5,8 @@ import { useEffect, useId, useRef, useState, type Ref } from "react";
 
 /**
  * TARS, the site mascot: an original character built from simple shapes. It has a sky-blue
- * squircle head, round sensor eyes, an apricot sensor-dot antenna, a white
- * body, one stubby arm, one two-segment gripper arm, and a single ball-wheel.
+ * head with a dark sensor visor and LED eyes, a slim antenna, a white torso, one short arm,
+ * one two-segment gripper arm, and a tracked base.
  *
  * Behaviors: blinks, follows the cursor with its eyes (fine pointers only), waves,
  * squishes on hover. All motion turns off under prefers-reduced-motion.
@@ -29,8 +29,9 @@ type TarsProps = {
   waveKey?: number;
 };
 
-const S = 3.5; // outline width
-const EYES = [78, 122] as const;
+const S = 3; // outline width
+const EYES = [82, 118] as const;
+const VISOR = "#0f1a2b";
 
 export function Tars({
   pose = "idle",
@@ -74,7 +75,7 @@ export function Tars({
       if (!last || !inView) return;
       const r = svg.getBoundingClientRect();
       const dx = last.clientX - (r.left + r.width / 2);
-      const dy = last.clientY - (r.top + r.height * 0.38);
+      const dy = last.clientY - (r.top + r.height * 0.32);
       const d = Math.hypot(dx, dy) || 1;
       const k = Math.min(d / 260, 1) * 4.5;
       px.set((dx / d) * k);
@@ -142,21 +143,21 @@ export function Tars({
       onPointerLeave={() => setHover(false)}
     >
       <defs>
-        {EYES.map((cx) => (
-          <clipPath key={cx} id={`tars-eye-${cx}-${uid}`}>
-            <circle cx={cx} cy={92} r={17} />
-          </clipPath>
-        ))}
+        <clipPath id={`tars-visor-${uid}`}>
+          <rect x="60" y="62" width="80" height="28" rx="10" />
+        </clipPath>
       </defs>
 
       <ellipse cx="100" cy="234" rx="44" ry="5" className="fill-ink/10" />
 
       <g className="tars-bob">
         <m.g animate={body} style={{ ...fillBox, originX: 0.5, originY: 1 }}>
-          {/* Ball-wheel */}
-          <rect x="91" y="196" width="18" height="10" rx="3" className="fill-ink-2" />
-          <circle cx="100" cy="215" r="15" className="fill-ink-2 stroke-ink" strokeWidth={S} />
-          <circle cx="95" cy="210" r="4" className="fill-white/50" />
+          {/* Tracked base */}
+          <rect x="91" y="196" width="18" height="10" rx="2" className="fill-ink-2" />
+          <rect x="68" y="204" width="64" height="22" rx="11" className="fill-ink-2 stroke-ink" strokeWidth={S} />
+          <circle cx="80" cy="215" r="5" className="fill-white/30" />
+          <circle cx="100" cy="215" r="5" className="fill-white/30" />
+          <circle cx="120" cy="215" r="5" className="fill-white/30" />
 
           {/* Stubby left arm (hidden while holding the controller) */}
           {!holdsController && (
@@ -166,37 +167,38 @@ export function Tars({
               transition={{ type: "spring", stiffness: 260, damping: 14 }}
             >
               <rect
-                x="34"
-                y="152"
-                width="30"
-                height="14"
-                rx="7"
-                transform="rotate(-18 62 159)"
+                x="30"
+                y="150"
+                width="28"
+                height="12"
+                rx="5"
+                transform="rotate(-14 56 156)"
                 className="fill-surface stroke-ink"
                 strokeWidth={S}
               />
             </m.g>
           )}
 
-          {/* Body */}
+          {/* Torso */}
           <path
-            d="M64 146 H136 Q145 146 144 155 L138 194 Q137 202 129 202 H71 Q63 202 62 194 L56 155 Q55 146 64 146 Z"
+            d="M60 126 H140 Q149 126 148 135 L142 192 Q141 200 133 200 H67 Q59 200 58 192 L52 135 Q51 126 60 126 Z"
             className="fill-surface stroke-ink"
             strokeWidth={S}
             strokeLinejoin="round"
           />
+          <rect x="76" y="146" width="48" height="22" rx="5" className="fill-bg stroke-ink" strokeWidth={2} />
+          <rect x="84" y="155" width="20" height="4" rx="2" className="fill-line-strong" />
           <circle
-            cx="100"
-            cy="168"
-            r="7"
-            className={`fill-[#4fcb98] stroke-ink ${recording ? "tars-pulse" : ""}`}
-            strokeWidth={2.5}
+            cx="114"
+            cy="157"
+            r="3.5"
+            className={`fill-[#4fcb98] ${recording ? "tars-pulse" : ""}`}
           />
 
           {/* Gripper arm: upper arm, elbow joint and forearm with a two-finger claw */}
           {!holdsController && (
             <g>
-              <rect x="136" y="152" width="30" height="13" rx="6.5" className="fill-surface stroke-ink" strokeWidth={S} />
+              <rect x="142" y="152" width="24" height="12" rx="5" className="fill-surface stroke-ink" strokeWidth={S} />
               <m.g
                 key={waveKey}
                 style={{ ...fillBox, originX: 0.5, originY: 1 }}
@@ -208,11 +210,11 @@ export function Tars({
                 }
                 transition={waving ? { duration: 1.8, delay: 0.4, ease: "easeInOut" } : { type: "spring", stiffness: 260, damping: 16 }}
               >
-                <rect x="160" y="118" width="13" height="40" rx="6.5" className="fill-surface stroke-ink" strokeWidth={S} />
+                <rect x="160.5" y="118" width="12" height="40" rx="5" className="fill-surface stroke-ink" strokeWidth={S} />
                 <path d="M161.5 120 C154 112 156 104 163 100" fill="none" className="stroke-ink" strokeWidth={4} strokeLinecap="round" />
                 <path d="M171.5 120 C179 112 177 104 170 100" fill="none" className="stroke-ink" strokeWidth={4} strokeLinecap="round" />
               </m.g>
-              <circle cx="166.5" cy="158.5" r="6" className="fill-accent stroke-ink" strokeWidth={3} />
+              <circle cx="166.5" cy="158.5" r="5.5" className="fill-accent-ink stroke-ink" strokeWidth={2.5} />
             </g>
           )}
 
@@ -238,56 +240,67 @@ export function Tars({
             animate={{ rotate: pose === "confused" ? -8 : 0 }}
             transition={{ type: "spring", stiffness: 200, damping: 14 }}
           >
-            <line x1="100" y1="50" x2="100" y2="27" className="stroke-ink" strokeWidth={S} strokeLinecap="round" />
+            {/* Neck */}
+            <rect x="90" y="110" width="20" height="18" rx="3" className="fill-ink-2 stroke-ink" strokeWidth={S} />
+            {/* Antenna */}
+            <line x1="100" y1="40" x2="100" y2="22" className="stroke-ink" strokeWidth={S} strokeLinecap="round" />
             <m.circle
               cx="100"
-              cy="20"
-              r="8"
+              cy="19"
+              r="4.5"
               className={`fill-spark stroke-ink ${recording ? "tars-pulse" : ""}`}
-              strokeWidth={3}
+              strokeWidth={2.5}
               animate={hover && !reduce ? { y: [0, -3, 0] } : { y: 0 }}
               transition={{ duration: 0.4 }}
             />
-            <rect x="29" y="80" width="12" height="28" rx="6" className="fill-accent-ink stroke-ink" strokeWidth={3} />
-            <rect x="159" y="80" width="12" height="28" rx="6" className="fill-accent-ink stroke-ink" strokeWidth={3} />
-            <rect x="38" y="46" width="124" height="94" rx="42" className="fill-accent stroke-ink" strokeWidth={S} />
-            <path d="M58 70 Q62 59 76 56" fill="none" className="stroke-white/70" strokeWidth={5} strokeLinecap="round" />
+            {/* Side sensors */}
+            <rect x="42" y="62" width="12" height="28" rx="3" className="fill-accent-ink stroke-ink" strokeWidth={S} />
+            <rect x="146" y="62" width="12" height="28" rx="3" className="fill-accent-ink stroke-ink" strokeWidth={S} />
+            {/* Head */}
+            <rect x="50" y="40" width="100" height="74" rx="20" className="fill-accent stroke-ink" strokeWidth={S} />
+            <path d="M62 50 H86" fill="none" className="stroke-white/60" strokeWidth={4} strokeLinecap="round" />
+            <rect x="60" y="62" width="80" height="28" rx="10" fill={VISOR} className="stroke-ink" strokeWidth={S} />
 
-            {/* Eyes */}
-            {happy
-              ? EYES.map((cx) => (
-                  <path
-                    key={cx}
-                    d={`M${cx - 12} 97 Q${cx} 81 ${cx + 12} 97`}
-                    fill="none"
-                    className="stroke-ink"
-                    strokeWidth={4.5}
-                    strokeLinecap="round"
-                  />
-                ))
-              : EYES.map((cx) => (
-                  <g key={cx}>
-                    <g clipPath={`url(#tars-eye-${cx}-${uid})`}>
-                      <circle cx={cx} cy={92} r={17} className="fill-surface" />
-                      <m.g style={{ x: sx, y: sy }}>
-                        <circle cx={cx} cy={93} r={8.5} className="fill-ink" />
-                        <circle cx={cx + 3} cy={89.5} r={2.6} className="fill-white" />
-                      </m.g>
-                      <m.rect
-                        x={cx - 18}
-                        y={74}
-                        width={36}
-                        height={36}
+            {/* LED eyes inside the visor */}
+            <g clipPath={`url(#tars-visor-${uid})`}>
+              {happy
+                ? EYES.map((cx) => (
+                    <path
+                      key={cx}
+                      d={`M${cx - 9} 80 Q${cx} 70 ${cx + 9} 80`}
+                      fill="none"
+                      className="stroke-accent"
+                      strokeWidth={4}
+                      strokeLinecap="round"
+                    />
+                  ))
+                : (
+                  <m.g style={{ x: sx, y: sy }}>
+                    {EYES.map((cx) => (
+                      <rect
+                        key={cx}
+                        x={cx - 9}
+                        y={pose === "confused" && cx === EYES[1] ? 74 : 71.5}
+                        width={18}
+                        height={pose === "confused" && cx === EYES[1] ? 4 : 9}
+                        rx={2}
                         className="fill-accent"
-                        initial={{ scaleY: 0 }}
-                        animate={lids}
-                        style={{ ...fillBox, originY: 0 }}
+                        style={{ filter: "drop-shadow(0 0 3px rgb(124 200 255 / 0.9))" }}
                       />
-                    </g>
-                    <circle cx={cx} cy={92} r={17} fill="none" className="stroke-ink" strokeWidth={3} />
-                  </g>
-                ))}
-
+                    ))}
+                  </m.g>
+                )}
+              <m.rect
+                x={60}
+                y={62}
+                width={80}
+                height={28}
+                fill={VISOR}
+                initial={{ scaleY: 0 }}
+                animate={lids}
+                style={{ ...fillBox, originY: 0 }}
+              />
+            </g>
           </m.g>
         </m.g>
       </g>
